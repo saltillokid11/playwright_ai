@@ -1,24 +1,19 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
+import { test, expect } from '../fixtures/testFixtures';
 
 test.describe('Home Page - Product Catalog', () => {
-  let homePage: HomePage;
-
-  test.beforeEach(async ({ page }) => {
-    homePage = new HomePage(page);
+  test.beforeEach(async ({ homePage }) => {
     await homePage.navigateTo('/');
   });
 
-  test('should load the home page with brand logo and catalog', async () => {
+  test('should load the home page with brand logo and catalog', async ({ homePage }) => {
     await expect(homePage.brandLogo).toBeVisible();
     await expect(homePage.productCards.first()).toBeVisible();
-    await homePage.search('Hammer');
     await expect(homePage.searchInput).toBeVisible();
     await expect(homePage.productTitles.first()).toBeVisible();
   });
 
-  test('should filter products when searching by keyword', async () => {
+  test('should filter products when searching by keyword', async ({ homePage }) => {
     await homePage.search('Hammer');
-    await expect(homePage.productTitles.first()).toContainText("Hammer");
+    await expect(homePage.productTitles.first()).toContainText('Hammer');
   });
 });

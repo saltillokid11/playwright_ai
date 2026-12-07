@@ -21,6 +21,9 @@ export class HomePage extends BasePage {
   }
 
   async openProduct(productName: string): Promise<void> {
-    await this.productCards.filter({ hasText: productName }).first().click();
+    await this.productCards
+      .filter({ has: this.page.getByText(productName, { exact: true }) })
+      .first()
+      .click();
   }
 }

@@ -14,7 +14,7 @@ export class CartPage extends BasePage {
         this.quantityInput = page.getByTestId('product-quantity');
         this.linePrice = page.getByTestId('line-price');
         this.cartTotal = page.getByTestId('cart-total');
-        this.proceedToCheckoutButton = page.getByTestId('proceed-to-checkout-button');
+        this.proceedToCheckoutButton = page.getByRole('button', { name: 'Proceed to checkout' });
     }
 
     async verifyPageLoaded(): Promise<void> {

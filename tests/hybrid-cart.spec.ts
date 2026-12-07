@@ -7,6 +7,7 @@ interface Product {
   name: string;
   price: number;
   in_stock: boolean;
+  is_rental?: boolean;
 }
 
 test.describe('Hybrid API + UI Cart Seeding', () => {
@@ -19,7 +20,7 @@ test.describe('Hybrid API + UI Cart Seeding', () => {
     const productsRes = await request.get(`${API_BASE_URL}/products?page=1`);
     expect(productsRes.status()).toBe(200);
     const { data: products } = await productsRes.json();
-    const product = (products as Product[]).find((p) => p.in_stock);
+    const product = (products as Product[]).find((p) => p.in_stock && !p.is_rental);
     expect(product).toBeDefined();
 
     const quantity = 3;

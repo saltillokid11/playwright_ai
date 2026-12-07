@@ -1,14 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
-import { CartPage } from '../pages/CartPage';
-import { ProductDetailPage } from '../pages/ProductDetailPage';
+import { test, expect } from '../fixtures/testFixtures';
 
-test.describe('Shoping Cart', () => {
-   test('should display added product, quantity, and total in cart', async ({ page }) => {
-       const homePage = new HomePage(page);
-       const productDetailPage = new ProductDetailPage(page);
-       const cartPage = new CartPage(page);
-
+test.describe('Shopping Cart', () => {
+   test('should display added product, quantity, and total in cart', async ({
+       homePage,
+       productDetailPage,
+       cartPage,
+   }) => {
        await homePage.navigateTo('/');
        await homePage.openProduct('Combination Pliers');
 

@@ -7,6 +7,7 @@ interface Product {
   name: string;
   price: number;
   in_stock: boolean;
+  is_rental?: boolean;
 }
 
 test.describe('Shopping Cart API Lifecycle', () => {
@@ -15,7 +16,7 @@ test.describe('Shopping Cart API Lifecycle', () => {
     const productsRes = await request.get(`${API_BASE_URL}/products?page=1`);
     expect(productsRes.status()).toBe(200);
     const productsBody = await productsRes.json();
-    const inStockProduct = (productsBody.data as Product[]).find((p) => p.in_stock);
+    const inStockProduct = (productsBody.data as Product[]).find((p) => p.in_stock && !p.is_rental);
     expect(inStockProduct).toBeDefined();
 
     // 2. Create a fresh cart
